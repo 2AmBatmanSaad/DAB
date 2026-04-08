@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stats Mid 2 — Study Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;color:#1a1a1a;background:#f5f5f3;padding:1.5rem}
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;padding:1rem 0 0.5rem;border-bottom:1px solid #ddd;margin-bottom:1.5rem}
+.tab{padding:7px 16px;border-radius:8px;border:1px solid #ddd;background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:#555;transition:all .15s}
+.tab.active{background:#dbeafe;color:#1e40af;border-color:transparent}
+.tab:hover:not(.active){background:#f0f0ee}
+.section{display:none}
+.section.active{display:block}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1rem}
+.card h3{font-size:15px;font-weight:600;margin-bottom:0.7rem;color:#1a1a1a}
+.card p,.card li{font-size:14px;line-height:1.7;color:#555}
+.card ul{padding-left:1.2rem}
+.formula-box{background:#f8f8f6;border-left:3px solid #185FA5;border-radius:0 8px 8px 0;padding:0.8rem 1rem;margin:0.6rem 0;font-family:monospace;font-size:13px;color:#1a1a1a;line-height:1.9}
+.formula-label{font-family:system-ui,sans-serif;font-size:11px;font-weight:600;color:#185FA5;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+.tag-blue{background:#dbeafe;color:#1e3a8a}
+.tag-green{background:#dcfce7;color:#14532d}
+.tag-amber{background:#fef3c7;color:#78350f}
+.tag-red{background:#fee2e2;color:#7f1d1d}
+.tag-purple{background:#ede9fe;color:#3b0764}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.metric{background:#f8f8f6;border-radius:8px;padding:0.9rem 1rem;text-align:center}
+.metric .val{font-size:18px;font-weight:600;color:#1a1a1a}
+.metric .lbl{font-size:12px;color:#888;margin-top:2px}
+.tip{background:#fef3c7;border-radius:8px;padding:0.7rem 1rem;font-size:13px;color:#78350f;margin:0.6rem 0}
+.tip strong{font-weight:600}
+.warn{background:#fee2e2;border-radius:8px;padding:0.7rem 1rem;font-size:13px;color:#7f1d1d;margin:0.6rem 0}
+table.ft{width:100%;border-collapse:collapse;font-size:13px}
+table.ft th{background:#f8f8f6;padding:8px 10px;text-align:left;font-weight:600;border-bottom:1px solid #e5e5e5}
+table.ft td{padding:7px 10px;border-bottom:1px solid #e5e5e5;color:#555;line-height:1.6}
+table.ft tr:last-child td{border-bottom:none}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<h1 style="font-size:20px;font-weight:600;margin-bottom:0.3rem">Stats Mid 2 — Study Guide</h1>
+<p style="font-size:13px;color:#888;margin-bottom:1.2rem">Chapter 3 (Central Tendency & Dispersion) &nbsp;·&nbsp; Chapter 4 (Scatter & Correlation)</p>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="show('ch3a',this)">Ch3: Central Tendency</button>
+  <button class="tab" onclick="show('ch3b',this)">Ch3: Dispersion & Spread</button>
+  <button class="tab" onclick="show('ch3c',this)">Ch3: Percentiles & Box Plot</button>
+  <button class="tab" onclick="show('ch4',this)">Ch4: Scatter & Correlation</button>
+  <button class="tab" onclick="show('formulas',this)">📋 Formula Sheet</button>
+</div>
+
+<!-- CH3A -->
+<div id="ch3a" class="section active">
+
+  <div class="card">
+    <span class="tag tag-blue">Mean — Ungrouped Data</span>
+    <h3>Arithmetic Mean (Simple)</h3>
+    <p>The mean is the sum of all values divided by how many values there are. Used for raw data lists.</p>
+    <div class="formula-box">
+      <div class="formula-label">Population mean</div>
+      μ = (Σxᵢ) / N
+      <div class="formula-label" style="margin-top:10px">Sample mean</div>
+      x̄ = (Σxᵢ) / n
+    </div>
+    <p>Example: Data = {4, 7, 13, 2} → x̄ = (4+7+13+2)/4 = 26/4 = <strong>6.5</strong></p>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-blue">Mean — Grouped Data</span>
+    <h3>Mean from Frequency Distribution</h3>
+    <p>When data is in class intervals, use midpoints of each class multiplied by their frequency.</p>
+    <div class="formula-box">x̄ = Σ(mᵢ · fᵢ) / Σfᵢ</div>
+    <p>where <em>mᵢ</em> = midpoint of class i, <em>fᵢ</em> = frequency of class i</p>
+    <div class="tip"><strong>Midpoint formula:</strong> mᵢ = (Lower class boundary + Upper class boundary) / 2</div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-purple">Weighted Mean</span>
+    <h3>Weighted Mean</h3>
+    <p>Used when different values have different levels of importance (weights). Common in GPA calculation.</p>
+    <div class="formula-box">x̄_w = Σ(wᵢ · xᵢ) / Σwᵢ</div>
+    <p>where <em>wᵢ</em> = weight of observation i, <em>xᵢ</em> = value of observation i</p>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-green">Geometric Mean</span>
+    <h3>Geometric Mean</h3>
+    <p>Used for growth rates, ratios, or values that multiply over time.</p>
+    <div class="formula-box">
+      GM = (x₁ · x₂ · x₃ · ... · xₙ)^(1/n)
+      <div class="formula-label" style="margin-top:10px">Equivalent log form</div>
+      GM = antilog[ (Σ log xᵢ) / n ]
+    </div>
+    <div class="tip"><strong>When to use:</strong> Percent changes, index numbers, investment returns.</div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-amber">Median — Ungrouped</span>
+    <h3>Median (Raw Data)</h3>
+    <p>The middle value when data is sorted. Resistant to outliers.</p>
+    <div class="formula-box">
+      If n is ODD:  Median = value at position (n+1)/2
+      If n is EVEN: Median = average of values at n/2 and (n/2)+1
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-amber">Median — Grouped</span>
+    <h3>Median (Frequency Distribution)</h3>
+    <div class="formula-box">Median = L + [ (n/2 − F) / f ] × h</div>
+    <p><em>L</em> = lower boundary of median class, <em>n</em> = total frequency, <em>F</em> = cumulative frequency before median class, <em>f</em> = frequency of median class, <em>h</em> = class width</p>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-red">Mode — Ungrouped</span>
+    <h3>Mode (Raw Data)</h3>
+    <p>The value that appears most often. Can be unimodal, bimodal, or no mode.</p>
+    <div class="formula-box">Mode = most frequently occurring value</div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-red">Mode — Grouped</span>
+    <h3>Mode (Frequency Distribution) — Czuber's Formula</h3>
+    <div class="formula-box">Mode = L + [ f₁ / (f₁ + f₂) ] × h</div>
+    <p><em>L</em> = lower boundary of modal class, <em>f₁</em> = difference between modal class freq and preceding, <em>f₂</em> = difference between modal class freq and following, <em>h</em> = class width</p>
+    <div class="tip"><strong>Shortcut:</strong> Modal class = class with highest frequency</div>
+  </div>
+</div>
+
+<!-- CH3B -->
+<div id="ch3b" class="section">
+
+  <div class="card">
+    <span class="tag tag-blue">Range</span>
+    <h3>Range</h3>
+    <p>Simplest measure of spread — difference between max and min. Very sensitive to outliers.</p>
+    <div class="formula-box">Range = Maximum value − Minimum value</div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-blue">Variance — Ungrouped</span>
+    <h3>Variance (Raw Data)</h3>
+    <div class="formula-box">
+      <div class="formula-label">Population variance</div>
+      σ² = Σ(xᵢ − μ)² / N
+      <div class="formula-label" style="margin-top:10px">Sample variance</div>
+      s² = Σ(xᵢ − x̄)² / (n − 1)
+      <div class="formula-label" style="margin-top:10px">Shortcut / computational form</div>
+      s² = [ Σxᵢ² − (Σxᵢ)²/n ] / (n − 1)
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-blue">Variance — Grouped</span>
+    <h3>Variance (Frequency Distribution)</h3>
+    <div class="formula-box">s² = [ Σfᵢmᵢ² − (Σfᵢmᵢ)²/n ] / (n − 1)</div>
+    <p><em>mᵢ</em> = midpoint, <em>fᵢ</em> = frequency, <em>n</em> = Σfᵢ</p>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-purple">Standard Deviation</span>
+    <h3>Standard Deviation (Ungrouped & Grouped)</h3>
+    <div class="formula-box">
+      <div class="formula-label">Ungrouped</div>
+      s = √[ Σ(xᵢ − x̄)² / (n − 1) ]
+      <div class="formula-label" style="margin-top:10px">Grouped</div>
+      s = √[ Σfᵢ(mᵢ − x̄)² / (n − 1) ]
+      <div class="formula-label" style="margin-top:10px">Population SD</div>
+      σ = √[ Σ(xᵢ − μ)² / N ]
+    </div>
+    <div class="warn">Sample uses (n−1) in denominator — NOT n. This is the most common exam mistake!</div>
+  </div>
+</div>
+
+<!-- CH3C -->
+<div id="ch3c" class="section">
+
+  <div class="card">
+    <span class="tag tag-amber">Percentiles</span>
+    <h3>Percentiles</h3>
+    <p>The k-th percentile (Pₖ) is the value below which k% of the data falls.</p>
+    <div class="formula-box">
+      <div class="formula-label">Step 1 — find locator L</div>
+      L = (k / 100) × n
+      <div class="formula-label" style="margin-top:10px">Step 2</div>
+      If L is NOT a whole number → round UP → that position's value
+      If L IS a whole number → average of Lth and (L+1)th values
+    </div>
+    <div class="tip"><strong>Example:</strong> P₃₀ in a dataset of 20 values: L = (30/100)×20 = 6. L is whole, so P₃₀ = (6th + 7th values) / 2</div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-green">Quartiles</span>
+    <h3>Quartiles Q1, Q2, Q3</h3>
+    <p>Quartiles divide sorted data into four equal parts.</p>
+    <div class="formula-box">
+      Q1 = P₂₅  (25th percentile)
+      Q2 = P₅₀  (50th percentile = Median)
+      Q3 = P₇₅  (75th percentile)
+    </div>
+    <p>Use the same locator formula as percentiles with k = 25, 50, 75.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-green">IQR</span>
+    <h3>Interquartile Range (IQR)</h3>
+    <div class="formula-box">IQR = Q3 − Q1</div>
+    <div class="tip"><strong>Outlier fences:</strong> Lower fence = Q1 − 1.5×IQR &nbsp;|&nbsp; Upper fence = Q3 + 1.5×IQR</div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-purple">Box Plot</span>
+    <h3>Box Plot (Box-and-Whisker Plot)</h3>
+    <div class="formula-box">Five-Number Summary: Min | Q1 | Median (Q2) | Q3 | Max</div>
+    <div style="margin:1rem 0;background:#f8f8f6;border-radius:8px;padding:1rem">
+      <svg viewBox="0 0 400 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+        <line x1="40" y1="40" x2="100" y2="40" stroke="#185FA5" stroke-width="2"/>
+        <line x1="40" y1="30" x2="40" y2="50" stroke="#185FA5" stroke-width="2"/>
+        <rect x="100" y="20" width="150" height="40" fill="#B5D4F4" stroke="#185FA5" stroke-width="1.5" rx="3"/>
+        <line x1="175" y1="20" x2="175" y2="60" stroke="#185FA5" stroke-width="2.5"/>
+        <line x1="250" y1="40" x2="320" y2="40" stroke="#185FA5" stroke-width="2"/>
+        <line x1="320" y1="30" x2="320" y2="50" stroke="#185FA5" stroke-width="2"/>
+        <text x="40" y="70" text-anchor="middle" font-size="10" fill="#185FA5">Min</text>
+        <text x="100" y="70" text-anchor="middle" font-size="10" fill="#185FA5">Q1</text>
+        <text x="175" y="70" text-anchor="middle" font-size="10" fill="#185FA5">Median</text>
+        <text x="250" y="70" text-anchor="middle" font-size="10" fill="#185FA5">Q3</text>
+        <text x="320" y="70" text-anchor="middle" font-size="10" fill="#185FA5">Max</text>
+      </svg>
+    </div>
+    <ul>
+      <li>Box spans Q1 to Q3 → shows middle 50%</li>
+      <li>Line inside box = Median</li>
+      <li>Whiskers extend to fences; outliers plotted separately</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CH4 -->
+<div id="ch4" class="section">
+
+  <div class="card">
+    <span class="tag tag-blue">Scatter Diagrams</span>
+    <h3>Scatter Diagrams — Key Concepts</h3>
+    <ul>
+      <li><strong>Explanatory variable (x)</strong> — plotted on horizontal axis</li>
+      <li><strong>Response variable (y)</strong> — plotted on vertical axis</li>
+      <li>Patterns: positive linear, negative linear, nonlinear, no relation</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-purple">Linear Correlation</span>
+    <h3>Linear Correlation Coefficient (r)</h3>
+    <p>Measures strength and direction of a linear relationship. Always between −1 and +1.</p>
+    <div class="formula-box">
+      <div class="formula-label">Definition formula</div>
+      r = [ 1/(n−1) ] × Σ[ (xᵢ−x̄)/sₓ × (yᵢ−ȳ)/sᵧ ]
+      <div class="formula-label" style="margin-top:10px">Computational formula</div>
+      r = [ Σxᵢyᵢ − (Σxᵢ)(Σyᵢ)/n ] / √[ (Σxᵢ²−(Σxᵢ)²/n)(Σyᵢ²−(Σyᵢ)²/n) ]
+    </div>
+    <table class="ft" style="margin-top:0.8rem">
+      <tr><th>Value of r</th><th>Interpretation</th></tr>
+      <tr><td>r = +1</td><td>Perfect positive linear relation</td></tr>
+      <tr><td>r = −1</td><td>Perfect negative linear relation</td></tr>
+      <tr><td>r close to 0</td><td>No linear relation</td></tr>
+      <tr><td>|r| > critical value</td><td>Linear relation exists</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-green">Testing for Linear Relation</span>
+    <h3>Testing if Linear Relation Exists</h3>
+    <div class="formula-box">
+      Step 1: Compute |r|
+      Step 2: Find critical value from table (based on n)
+      Step 3: If |r| > critical value → linear relation EXISTS
+    </div>
+    <div class="tip"><strong>Example from slides:</strong> n=8, r=0.939, critical value=0.707. Since 0.939 > 0.707, positive association confirmed.</div>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-amber">Correlation ≠ Causation</span>
+    <h3>Correlation vs Causation</h3>
+    <ul style="line-height:2">
+      <li>Observational data → cannot claim causation, only association</li>
+      <li><strong>Lurking variable</strong> — hidden variable related to both x and y</li>
+      <li>Classic example: AC bills ↑ and crime ↑ → lurking variable = temperature</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FORMULA SHEET -->
+<div id="formulas" class="section">
+
+  <div class="card">
+    <span class="tag tag-blue">Chapter 3 — Central Tendency</span>
+    <table class="ft">
+      <tr><th>Measure</th><th>Formula</th><th>Notes</th></tr>
+      <tr><td>Mean (ungrouped)</td><td><code>x̄ = Σxᵢ / n</code></td><td>Sum ÷ count</td></tr>
+      <tr><td>Mean (grouped)</td><td><code>x̄ = Σ(mᵢfᵢ) / Σfᵢ</code></td><td>mᵢ = class midpoint</td></tr>
+      <tr><td>Weighted Mean</td><td><code>x̄w = Σ(wᵢxᵢ) / Σwᵢ</code></td><td>wᵢ = weights</td></tr>
+      <tr><td>Geometric Mean</td><td><code>GM = (x₁·x₂·…·xₙ)^(1/n)</code></td><td>or antilog(Σlog(xᵢ)/n)</td></tr>
+      <tr><td>Median (ungrouped)</td><td><code>Position (n+1)/2</code></td><td>Sort first!</td></tr>
+      <tr><td>Median (grouped)</td><td><code>L + [(n/2−F)/f]×h</code></td><td>Interpolation</td></tr>
+      <tr><td>Mode (grouped)</td><td><code>L + [f₁/(f₁+f₂)]×h</code></td><td>Modal class = highest f</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-purple">Chapter 3 — Dispersion</span>
+    <table class="ft">
+      <tr><th>Measure</th><th>Formula</th><th>Notes</th></tr>
+      <tr><td>Range</td><td><code>Max − Min</code></td><td>Sensitive to outliers</td></tr>
+      <tr><td>Sample Variance</td><td><code>s² = Σ(xᵢ−x̄)² / (n−1)</code></td><td>Use n−1!</td></tr>
+      <tr><td>Sample Var (shortcut)</td><td><code>s² = [Σxᵢ²−(Σxᵢ)²/n]/(n−1)</code></td><td>Computational</td></tr>
+      <tr><td>Population Variance</td><td><code>σ² = Σ(xᵢ−μ)² / N</code></td><td>Use N</td></tr>
+      <tr><td>Sample Std Dev</td><td><code>s = √s²</code></td><td></td></tr>
+      <tr><td>Population Std Dev</td><td><code>σ = √σ²</code></td><td></td></tr>
+      <tr><td>Grouped Variance</td><td><code>s² = [Σfᵢmᵢ²−(Σfᵢmᵢ)²/n]/(n−1)</code></td><td>mᵢ = midpoint</td></tr>
+      <tr><td>Grouped Std Dev</td><td><code>s = √[Σfᵢ(mᵢ−x̄)²/(n−1)]</code></td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-green">Chapter 3 — Position Measures</span>
+    <table class="ft">
+      <tr><th>Measure</th><th>Formula</th><th>Notes</th></tr>
+      <tr><td>Percentile locator</td><td><code>L = (k/100) × n</code></td><td>k = percentile, n = count</td></tr>
+      <tr><td>Q1</td><td><code>P₂₅</code></td><td>25th percentile</td></tr>
+      <tr><td>Q2 / Median</td><td><code>P₅₀</code></td><td>50th percentile</td></tr>
+      <tr><td>Q3</td><td><code>P₇₅</code></td><td>75th percentile</td></tr>
+      <tr><td>IQR</td><td><code>IQR = Q3 − Q1</code></td><td>Middle 50% spread</td></tr>
+      <tr><td>Lower fence</td><td><code>Q1 − 1.5 × IQR</code></td><td>Outlier boundary</td></tr>
+      <tr><td>Upper fence</td><td><code>Q3 + 1.5 × IQR</code></td><td>Outlier boundary</td></tr>
+      <tr><td>5-Number Summary</td><td><code>Min, Q1, Q2, Q3, Max</code></td><td>For box plot</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-amber">Chapter 4 — Scatter & Correlation</span>
+    <table class="ft">
+      <tr><th>Measure</th><th>Formula</th><th>Notes</th></tr>
+      <tr><td>Correlation coeff (r)</td><td><code>r = [1/(n−1)]·Σ[(xᵢ−x̄)/sₓ·(yᵢ−ȳ)/sᵧ]</code></td><td>−1 ≤ r ≤ 1</td></tr>
+      <tr><td>r (computational)</td><td><code>[Σxᵢyᵢ−ΣxᵢΣyᵢ/n] / √[(Σxᵢ²−(Σxᵢ)²/n)(Σyᵢ²−(Σyᵢ)²/n)]</code></td><td>Easier by hand</td></tr>
+      <tr><td>Test linear relation</td><td><code>|r| &gt; critical value</code></td><td>Use table with n</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <span class="tag tag-red">Quick Reference — Key Rules</span>
+    <div class="grid2">
+      <div>
+        <p style="font-size:13px;font-weight:600;margin-bottom:6px">Central Tendency</p>
+        <ul style="font-size:13px;color:#555;line-height:2;padding-left:1.1rem">
+          <li>Sort data before finding median</li>
+          <li>Midpoint = (L + U) / 2</li>
+          <li>GM requires all positive values</li>
+          <li>Median &amp; mode resist outliers</li>
+          <li>Mean uses ALL values</li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:600;margin-bottom:6px">Dispersion &amp; Correlation</p>
+        <ul style="font-size:13px;color:#555;line-height:2;padding-left:1.1rem">
+          <li>Always use (n−1) for sample</li>
+          <li>SD = √Variance (always ≥ 0)</li>
+          <li>IQR resistant to outliers</li>
+          <li>r = 0 → no LINEAR relation</li>
+          <li>Correlation ≠ causation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
